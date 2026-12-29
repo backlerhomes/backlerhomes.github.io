@@ -1,0 +1,6 @@
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/AGENTS.local.md
+.env*
+.DS_Store

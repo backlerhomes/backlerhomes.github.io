@@ -1,0 +1,29 @@
+{{ $posts := slice }}
+{{ range $project := .projects }}
+  {{ range .Params.gallery }}
+    {{ if .sample_post }}
+      {{ $posts = $posts | append (dict "project" $project "photo" . "date" .sample_post.date) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if $posts }}
+<section class="updates" id="updates">
+  <h2>Behind the scenes</h2>
+  <p class="notice">Simulated social feed · Stock photography</p>
+  <div class="posts">
+    {{ range sort $posts "date" "desc" }}
+      <article>
+        <a href="{{ .project.RelPermalink }}#photo-{{ .photo.file | anchorize }}">
+          {{ if $.home }}
+            {{ $image := (.project.Resources.Get .photo.file).Fill "720x720 webp q80" }}
+            <img src="{{ $image.RelPermalink }}" alt="{{ .photo.alt }}" width="720" height="720" loading="lazy">
+          {{ end }}
+          <span>{{ if $.home }}{{ .project.Title }}{{ else }}View photo{{ end }}</span>
+        </a>
+        <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+        <p>{{ .photo.sample_post.text }}</p>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

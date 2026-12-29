@@ -1,0 +1,8 @@
+baseURL = "https://backlerhomes.github.io/"
+title = "Backler Homes"
+locale = "en-US"
+disableKinds = ["RSS", "sitemap", "404"]
+
+# A project can appear in multiple renovation categories.
+[taxonomies]
+  renovation = "renovations"

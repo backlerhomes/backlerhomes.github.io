@@ -1,0 +1,296 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("{{ (resources.Get "fonts/montserrat.woff2" | fingerprint).RelPermalink }}") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("{{ (resources.Get "fonts/playfair-display.woff2" | fingerprint).RelPermalink }}") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("{{ (resources.Get "fonts/source-sans-pro.woff2" | fingerprint).RelPermalink }}") format("woff2");
+  font-display: swap;
+}
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font: 18px/1.5 "Source Sans Pro", Arial, sans-serif;
+  text-align: center;
+}
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: max(360px, 65svh);
+  background: linear-gradient(#0007, #0006), url("{{ (resources.Get "images/interior.jpg" | fingerprint).RelPermalink }}") center 55% / cover;
+}
+.brand {
+  padding: 32px 12px;
+  font: bold clamp(18px, 2vw, 26px) Montserrat, sans-serif;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+h1, h2 {
+  font: normal clamp(32px, 3.5vw, 48px)/1.2 "Playfair Display", Georgia, serif;
+  margin: 0;
+}
+h1 {
+  align-self: center;
+  font-size: clamp(40px, 5vw, 62px);
+  padding: 0 6vw;
+  text-wrap: balance;
+}
+.contact { padding: 52px 0 64px }
+.contact a {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 36px;
+  color: white;
+  border: 1px solid;
+  text-decoration: none;
+}
+.contact a:is(:hover,:focus-visible) { background: white; color: black }
+.studio {
+  text-align: left;
+  padding: 36px max(5vw, (100% - 1400px) / 2);
+  --ink: #173e35;
+  --paper: #fafbf7;
+  --line: #ccd6cc;
+  --display: Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+fieldset, label { display:flex; align-items:center }
+.themes { margin-bottom:24px }
+fieldset { margin:0; padding:0; border:none; gap:6px; min-width:0; flex-wrap:wrap }
+legend { float:left; margin-right:12px; padding:0; font-weight:bold }
+label { cursor:pointer; position:relative; gap:10px; padding:9px 15px; border-radius:30px }
+input { position:absolute; opacity:0; width:1px; height:1px }
+label:hover { background:var(--line) }
+label:has(:checked) { box-shadow:inset 0 0 0 2px var(--ink) }
+label:focus-within { outline:3px solid #d68428; outline-offset:3px }
+.themes { font-size:15px }
+.themes label:has(:checked) { background:var(--ink); color:var(--paper) }
+.intro { margin-bottom:24px }
+.intro h2 { font:normal clamp(44px,5vw,82px)/1.1 var(--display); letter-spacing:-.045em; margin:0 }
+p { margin:0 }
+.house { display:block; width:100%; border-radius:14px }
+.colors { padding:26px 0; gap:12px }
+.colors span { width:32px; height:32px; border-radius:50%; box-shadow:inset 0 0 0 1px #0002 }
+footer { padding:24px 0; border-top:1px solid #333; font-size:15px; color:#ccc }
+.studio:has(#classic:checked) {
+  --paper: #161616;
+  --ink: white;
+  --line: #444;
+  --display: "Playfair Display", Georgia, serif;
+}
+.studio:has(#classic:checked) :is(.house,label) { border-radius:0 }
+.studio:has(#draft:checked) {
+  --paper:#123252;
+  --ink:#e8f7ff;
+  --line:#355774;
+  --display:'Courier New', monospace;
+}
+.studio:has(#draft:checked) :is(label,.house,.colors span) { border-radius:0 }
+@media (min-width:1100px) {
+  .studio:has(#draft:checked) {
+    display:grid;
+    grid-template-columns:1fr 230px;
+    gap:0 32px;
+
+  }
+  .intro, .themes { grid-column:1/-1 }
+  .studio:has(#draft:checked) .colors { flex-direction:column; align-items:stretch; padding:0; gap:4px }
+}
+@media (max-width:850px) {
+  .hero { min-height: max(360px, 55svh) }
+  .themes legend { width:100% }
+  body { font-size:16px }
+  .house { height:clamp(245px,46vw,360px) }
+  .colors { gap:6px; padding:18px 0 }
+  .colors legend { width:100% }
+  label { padding:9px 10px; gap:6px }
+  .themes { font-size:14px }
+}
+
+/* Classic project pages */
+a { color: inherit; text-underline-offset: .3em }
+.explore { margin: 0 auto 36px; padding: 10px 22px; border: 1px solid; text-decoration: none }
+.mast { display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; border-bottom: 1px solid #333 }
+.mast .brand { padding-inline: 0; text-decoration: none }
+.mast nav, .rooms { display: flex; justify-content: center; gap: 8px 26px; flex-wrap: wrap }
+.mast nav a, .rooms a { padding: 9px 0; text-decoration: none }
+.rooms a { color: #ccc }
+.rooms a[aria-current], .rooms a:hover, .mast nav a:hover { text-decoration: underline; color: white }
+.portfolio { max-width: 1320px; margin: auto; padding: 48px 5vw 64px }
+.portfolio h1 { padding: 0 }
+.portfolio p { max-width: 60ch; margin: 18px auto; text-wrap: pretty }
+.portfolio .notice, .project span, figcaption { color: #bbb; font-size: 16px }
+.rooms { margin: 20px 0 }
+.rooms:first-child { margin-top: 0 }
+.collection, .gallery { display: grid; gap: 32px 2vw; margin-top: 32px; text-align: left }
+.collection { grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)) }
+.project { text-decoration: none }
+.project strong { display: block; margin: 14px 0 5px; font: normal 28px "Playfair Display", Georgia, serif }
+.project:hover strong { text-decoration: underline }
+.project img, .gallery img, .comparison img { display: block; width: 100%; height: auto }
+.browse { display: inline-block; margin-top: 40px }
+#featured-projects { border-bottom: 1px solid #333 }
+.gallery { grid-template-columns: 1fr 1fr; max-width: 1120px; margin-inline: auto }
+figure { margin: 0 }
+figure:first-child, figure:last-child:nth-child(even) { grid-column: 1/-1 }
+figcaption { margin-top: 10px }
+.gallery a { cursor: zoom-in; display: block }
+dialog { border: 0; padding: 12px; color: white; background: #101010; width: min(92vw,1400px) }
+dialog::backdrop { background: #000e }
+dialog form { text-align: right }
+dialog img { display: block; width: 100%; height: 72svh; object-fit: contain }
+dialog button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; padding: 12px }
+dialog button:hover { text-decoration: underline }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+@media (max-width: 760px) {
+  .mast { flex-direction: column; padding-bottom: 12px }
+  .mast .brand { padding-block: 20px 4px }
+  .portfolio { padding-block: 32px }
+  .gallery, .collection { grid-template-columns: 1fr }
+  .controls { flex-wrap: wrap }
+  .controls span { order: -1; width: 100% }
+  dialog img { height: 58svh }
+}
+
+/* Classic testimonials and sample social posts */
+.stories {
+  margin-top: 48px;
+  padding: 52px 6%;
+  background: #161616;
+}
+#featured-projects + .stories { margin-top: 0 }
+.stories h2 { font: 17px "Source Sans Pro", Arial, sans-serif; color: #ccc }
+.story { margin-top: 24px }
+.story blockquote {
+  font: clamp(24px, 2.5vw, 38px)/1.38 "Playfair Display", Georgia, serif;
+  max-width: 42ch;
+  margin: 0 auto 24px;
+  text-wrap: balance;
+}
+.story-nav { margin-top: 20px }
+.story-nav button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  width: 54px;
+  height: 48px;
+  cursor: pointer;
+}
+.story-nav button:hover { background: #333 }
+.story-nav span { margin: 0 10px; vertical-align: 3px }
+.updates { max-width: 1320px; margin: auto; padding: 56px 5vw; border-bottom: 1px solid #333 }
+.updates .notice { margin: 10px auto 30px; color: #bbb; font-size: 16px }
+.posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 2vw; text-align: left }
+.posts img { display: block; width: 100%; height: auto; margin-bottom: 14px }
+.posts a { text-decoration: none }
+.posts a span { text-decoration: underline; text-underline-offset: 4px }
+.posts time { display: inline-block; color: #bbb; font-size: 16px; margin-left: 10px }
+.posts p { margin: 10px 0 0; max-width: 48ch }
+.portfolio .posts { grid-template-columns: repeat(2, 1fr) }
+.gallery figure:target { scroll-margin-top: 24px; outline: 1px solid #bbb; outline-offset: 6px }
+@media (max-width: 760px) {
+  .posts, .portfolio .posts { grid-template-columns: 1fr; gap: 28px }
+  .stories, .updates { padding-block: 36px }
+  .portfolio .updates { padding-inline: 0 }
+}
+
+/* Gallery comparisons stack in reading order until the range control is ready. */
+.comparison, .comparison > div { position: relative }
+.comparison span {
+  position: absolute;
+  top: 12px;
+  padding: 5px 14px;
+  color: white;
+  background: #000c;
+  font-size: 16px;
+}
+.before span { left: 12px }
+.after span { right: 12px }
+.comparison.interactive .before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.interactive .before img { height: 100%; object-fit: cover }
+.interactive .after { clip-path: inset(0 0 0 var(--split)) }
+.comparison input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 3;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.comparison:focus-within { outline: 3px solid #ffc674; outline-offset: 4px }
+.comparison.interactive .divider {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  z-index: 2;
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 5px #0009;
+  pointer-events: none;
+}
+.interactive .divider::before {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 44px;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  box-shadow: 0 1px 8px #0006;
+  font: 26px/44px Arial, sans-serif;
+  text-align: center;
+}
+.compare-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.showcase {
+  max-width: 1080px;
+  margin: auto;
+  padding: 44px 5vw 36px;
+  border-bottom: 1px solid #333;
+}
+.comparison-nav:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 36px);
+  margin-top: 12px;
+}
+.comparison-nav button {
+  min-height: 44px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.comparison-nav button:hover { text-decoration: underline }
+.comparison-nav span { color: #ccc; font-variant-numeric: tabular-nums }
+.comparison-slide h3 { font: normal 26px "Playfair Display", Georgia, serif; margin: 12px 0 20px }
+.comparison-slide .interactive .after img { aspect-ratio: 3 / 2; object-fit: cover }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }

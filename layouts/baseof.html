@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }} · Design preview</title>
+  {{ $css := resources.Get "studio.css" | resources.ExecuteAsTemplate "preview.css" . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ if .IsHome }}
+  <style>
+    {{ range $i, $paint := hugo.Data.siding }}
+    body:has(#paint-{{ $i }}:checked) { --siding: {{ $paint.color | safeCSS }}; }
+    {{ end }}
+  </style>
+  {{ end }}
+</head>
+<body>
+{{ if not .IsHome }}
+<header class="mast">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  <nav aria-label="Main">
+    {{ range slice "/projects" "/renovations" }}
+      {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    {{ end }}
+  </nav>
+</header>
+{{ end }}
+{{ block "main" . }}{{ end }}
+<footer>Backler Homes &nbsp; / &nbsp; Design preview</footer>
+</body>
+</html>

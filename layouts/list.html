@@ -1,0 +1,23 @@
+{{ define "main" }}
+<main class="portfolio">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .Kind "taxonomy" }}
+    <div class="collection">
+      {{ range .Pages.ByWeight }}
+        {{ if not .RegularPages }}{{ continue }}{{ end }}
+        {{ $project := index .RegularPages.ByWeight 0 }}
+        {{ $cover := index $project.Params.gallery 0 }}
+        {{ $image := ($project.Resources.Get $cover.file).Fill "800x600 webp q82" }}
+        <a class="project" href="{{ .RelPermalink }}">
+          <img src="{{ $image.RelPermalink }}" alt="{{ $cover.alt }}" width="800" height="600">
+          <strong>{{ .Title }}</strong>
+          <span>{{ len .RegularPages }} {{ cond (eq (len .RegularPages) 1) "project" "projects" }}</span>
+        </a>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "projects.html" (dict "page" . "items" .RegularPages.ByWeight) }}
+  {{ end }}
+</main>
+{{ end }}

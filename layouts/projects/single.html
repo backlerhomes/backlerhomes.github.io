@@ -1,0 +1,41 @@
+{{ define "main" }}
+<main class="portfolio">
+  <nav class="rooms" aria-label="Related renovations">
+    {{ range .GetTerms "renovations" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  </nav>
+  <h1>{{ .Title }}</h1>
+  {{ if .Params.example }}<p class="notice">Example design study · Stock photography</p>{{ end }}
+  {{ .Content }}
+  <div class="gallery">
+    {{ range $i, $entry := .Params.gallery }}
+      {{ $photo := $.Resources.Get .file }}
+      {{ $preview := $photo.Resize (cond (eq $i 0) "1200x webp q85" "720x webp q85") }}
+      <figure id="photo-{{ .file | anchorize }}">
+        {{ if .before }}
+          {{ partial "comparison.html" (dict "entry" . "preview" $preview "photo" $photo) }}
+        {{ else }}
+          <a href="{{ $photo.RelPermalink }}" aria-label="Enlarge photo — {{ .alt }}">
+            <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}"
+                 alt="{{ .alt }}" {{ if $i }}loading="lazy"{{ end }}>
+          </a>
+        {{ end }}
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+    {{ end }}
+  </div>
+  <dialog aria-label="Project photos">
+    <form method="dialog"><button>Close ×</button></form>
+    <img alt="">
+    <div class="controls">
+      <button type="button" data-step="-1">← Previous</button>
+      <span aria-live="polite"></span>
+      <button type="button" data-step="1">Next →</button>
+    </div>
+  </dialog>
+  {{ partial "testimonials.html" (dict "projects" (slice .)) }}
+  {{ partial "feed.html" (dict "projects" (slice .)) }}
+  {{ with site.GetPage "/projects" }}<a class="browse" href="{{ .RelPermalink }}">All projects</a>{{ end }}
+</main>
+{{ with resources.Get "comparisons.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ with resources.Get "gallery.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

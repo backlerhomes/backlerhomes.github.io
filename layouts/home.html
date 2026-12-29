@@ -1,0 +1,46 @@
+{{ define "main" }}
+<header class="hero">
+  <div class="brand">{{ site.Title }}</div>
+  <h1>{{ .Params.headline }}</h1>
+  <a class="explore" href="#projects">Explore projects ↓</a>
+</header>
+<main>
+  {{ $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+  <div id="projects">
+    {{ partial "featured-comparisons.html" $projects }}
+  </div>
+  <section class="portfolio" id="featured-projects">
+    <h2>Featured projects</h2>
+    {{ partial "projects.html" (dict "page" . "items" (first 3 $projects)) }}
+    {{ with site.GetPage "/renovations" }}<a class="browse" href="{{ .RelPermalink }}">Browse renovations by room</a>{{ end }}
+  </section>
+  {{ partial "testimonials.html" (dict "projects" $projects "home" true) }}
+  {{ partial "feed.html" (dict "projects" $projects "home" true) }}
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <a href="{{ .Params.contact }}">Drop us a line!</a>
+  </section>
+  <section class="studio">
+    <div class="intro">
+      <h2>{{ .Title }}</h2>
+      {{ .Content }}
+    </div>
+    <fieldset class="themes">
+      <legend>Studio theme</legend>
+      <label><input type="radio" name="theme" id="classic" checked>Classic</label>
+      <label><input type="radio" name="theme">Garden</label>
+      <label><input type="radio" name="theme" id="draft">Blueprint</label>
+    </fieldset>
+    {{ partial "house.html" . }}
+    <fieldset class="colors">
+      <legend>Siding</legend>
+      {{ range $i, $paint := hugo.Data.siding }}
+      <label>
+        <input type="radio" name="paint" id="paint-{{ $i }}" {{ if not $i }}checked{{ end }}>
+        <span style="background:{{ $paint.color | safeCSS }}"></span>{{ $paint.name }}
+      </label>
+      {{ end }}
+    </fieldset>
+  </section>
+</main>
+{{ end }}

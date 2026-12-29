@@ -1,0 +1,76 @@
+<svg class="house" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated hillside bungalow with painted lap siding, a cedar door and a covered porch" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9cc8d3"/><stop offset=".72" stop-color="#fff2d6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".5" y2="1">
+      <stop stop-color="#1c353b"/><stop offset="1" stop-color="#829ea0"/>
+    </linearGradient>
+    <pattern id="lap" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" style="fill:var(--siding,#668276)"/>
+      <path d="M0 1h12" stroke="#000" opacity=".19"/>
+      <path d="M0 3h12" stroke="white" opacity=".16"/>
+    </pattern>
+    <pattern id="metal" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)">
+      <rect width="24" height="24" fill="#35434a"/>
+      <path d="M2 0v24" stroke="#202f35" stroke-width="3"/>
+      <path d="M4 0v24" stroke="#607279"/>
+    </pattern>
+    <g id="pine">
+      <path fill="#503e30" d="M-4 0l4-228L5 0Z"/>
+      <path fill="currentColor" d="M0-265l-34 94 13-6-28 61 19-7-34 70 28-9-37 44L0-34l73 16-37-44 28 9-34-70 19 7-28-61 13 6Z"/>
+      <path fill="#0b2930" opacity=".29" d="M0-265l-34 94 13-6-28 61 19-7-34 70 28-9-37 44L0-34Z"/>
+    </g>
+    <g id="window">
+      <rect x="-5" y="-5" width="80" height="112" fill="#fff6de"/>
+      <rect width="70" height="102" fill="url(#glass)" stroke="#273636" stroke-width="4"/>
+      <path d="M2 80L68 28v20L2 98Z" fill="#fff" opacity=".12"/>
+      <path d="M35 0v102M0 34h70" stroke="#263738" stroke-width="4"/>
+      <path d="M-9 108h88" stroke="#ece0c8" stroke-width="6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v460H0z"/>
+  <circle cx="922" cy="105" r="66" fill="#fff5cf"/>
+  <path fill="#a0b6ae" d="M0 228L191 96l95 62 128-78 236 148L855 93l118 67 104-81 123 82v220H0Z"/>
+  <path fill="#759491" d="M0 144l182 94 136-67 238 92 196-65 165 30 283-119v250H0Z"/>
+  <path fill="#53746b" d="M0 286Q291 179 600 296T1200 195v210H0Z"/>
+  {{ range $i, $scale := slice .88 .62 1.23 .75 .92 .62 .8 .71 1.05 .72 .92 .56 1.2 .79 1.06 }}
+    <use href="#pine" transform="translate({{ mul $i 86 }} 350) scale({{ $scale }})" color="#3a6055"/>
+  {{ end }}
+  <path fill="#a7ae72" d="M0 327Q600 300 1200 329v131H0Z"/>
+  <path fill="#718858" d="M0 328l1150 57L0 408Z"/>
+  <path fill="#ded1b5" d="M565 371h105l136 89H517Z"/>
+  <path fill="#ac9e86" d="M561 382h127l15 11H555Zm-14 25h180l6 4H545Zm-12 27h233l8 5H532Z"/>
+  <!-- Main roof and recessed porch -->
+  <path fill="#875742" d="M787 84h52v94h-52z"/>
+  <path stroke="#393e39" stroke-width="10" d="M781 83h64"/>
+  <path fill="url(#lap)" d="M264 205h672v153H264Z"/>
+  <path fill="#11252a" opacity=".32" d="M264 209h672v43H690v106H495V252H264Z"/>
+  <path fill="url(#metal)" d="M228 221l78-103h590l78 103Z"/>
+  <path stroke="#fff4dc" stroke-width="12" d="M230 222h742"/>
+  <path stroke="#263639" stroke-width="6" d="M224 214h753"/>
+  <path fill="#555749" d="M260 354h680v17H260Z"/>
+  <path fill="#f4ead1" d="M264 228h13v125h-13zm658 0h14v125h-14zM688 228h16v128h-16Z"/>
+  <use href="#window" x="737" y="246"/><use href="#window" x="820" y="246"/>
+  <rect x="574" y="237" width="85" height="118" fill="#fff2d9"/>
+  <rect x="580" y="243" width="73" height="112" fill="#b86637"/>
+  <path d="M596 244v111m20-111v111m19-111v111" stroke="#8a4628" stroke-width="2"/>
+  <rect x="589" y="253" width="54" height="39" fill="#344644"/>
+  <circle cx="642" cy="312" r="4" fill="#ffe19a"/>
+  <path fill="#f2dfbb" d="M535 352h173v10H535zm-9 13h191v10H526zm-10 13h211v9H516z"/>
+  <!-- Street-facing gable -->
+  <path fill="url(#lap)" d="M292 353V177L411 79l119 98v176Z"/>
+  <path fill="#122830" opacity=".27" d="M292 177L411 79l119 98v33l-119-96-119 96Z"/>
+  <path fill="none" stroke="#ffefd4" stroke-width="15" d="M294 354V178L411 79l117 99v176"/>
+  <path fill="none" stroke="#233537" stroke-width="12" d="M253 204L411 68l158 136"/>
+  <circle cx="411" cy="157" r="22" fill="#233537" stroke="#fff5df" stroke-width="7"/>
+  <path d="M411 136v42m-21-21h42" stroke="#fff5df" stroke-width="3"/>
+  <use href="#window" x="334" y="218"/><use href="#window" x="417" y="218"/>
+  <use href="#pine" transform="translate(149 373) scale(1.37)" color="#254c42"/>
+  <use href="#pine" transform="translate(1060 371) scale(1.55)" color="#254c42"/>
+  {{ range $x := slice 211 262 307 368 419 478 771 815 862 921 982 }}
+    <circle cx="{{ $x }}" cy="355" r="{{ add 23 (mod $x 18) }}" fill="#364f38"/>
+    <circle cx="{{ add $x 12 }}" cy="366" r="21" fill="#79914e"/>
+  {{ end }}
+  <path fill="#284f3d" d="M0 359Q195 357 407 460H0Zm1200 7Q985 375 858 460h342Z"/>
+</svg>

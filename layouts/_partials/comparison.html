@@ -1,0 +1,23 @@
+{{ $before := (resources.Get .entry.before.file).Resize (printf "%dx webp q85" .preview.Width) }}
+<div class="comparison">
+  <div class="before">
+    <img {{ if .project }}loading="lazy"{{ end }} src="{{ $before.RelPermalink }}" width="{{ $before.Width }}" height="{{ $before.Height }}" alt="{{ .entry.before.alt }}">
+    <span>Before</span>
+  </div>
+  <div class="after">
+    <img {{ if .project }}loading="lazy"{{ end }} src="{{ .preview.RelPermalink }}" width="{{ .preview.Width }}" height="{{ .preview.Height }}" alt="{{ .entry.alt }}">
+    <span>After</span>
+  </div>
+  <input hidden type="range" min="0" max="100" value="50" aria-label="Compare before and after" aria-describedby="note-{{ .photo.RelPermalink | anchorize }}">
+  <div class="divider" aria-hidden="true"></div>
+</div>
+<div class="compare-note">
+  <span id="note-{{ .photo.RelPermalink | anchorize }}">
+    {{ if .entry.before.simulated }}AI-generated before view · Stock after photo{{ end }}
+  </span>
+  {{ with .project }}
+    <a href="{{ .RelPermalink }}">View project gallery</a>
+  {{ else }}
+    <a href="{{ .photo.RelPermalink }}">Enlarge after photo</a>
+  {{ end }}
+</div>

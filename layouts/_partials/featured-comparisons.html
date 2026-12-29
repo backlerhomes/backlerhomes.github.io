@@ -1,0 +1,28 @@
+{{ $slides := slice }}
+{{ range $project := . }}
+  {{ range .Params.gallery }}
+    {{ if .before }}
+      {{ $slides = $slides | append (dict "project" $project "entry" .) }}
+      {{ break }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if $slides }}
+<section class="showcase" aria-labelledby="comparison-title">
+  <h2 id="comparison-title">Before and after</h2>
+  <div class="comparison-nav" hidden>
+    <button type="button" data-step="-1" aria-label="Previous project">← Previous</button>
+    <span></span>
+    <output class="screen-reader"></output>
+    <button type="button" data-step="1" aria-label="Next project">Next →</button>
+  </div>
+  {{ range $slides }}
+    {{ $photo := .project.Resources.Get .entry.file }}
+    <article class="comparison-slide">
+      <h3>{{ .project.Title }}</h3>
+      {{ partial "comparison.html" (dict "project" .project "photo" $photo "entry" .entry "preview" ($photo.Resize "1200x webp q85")) }}
+    </article>
+  {{ end }}
+</section>
+{{ with resources.Get "comparisons.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

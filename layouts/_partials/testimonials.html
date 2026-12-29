@@ -1,0 +1,23 @@
+{{ $stories := where .projects "Params.sample_testimonial" "!=" nil }}
+{{ if $stories }}
+<section class="stories" id="testimonials" aria-label="Example testimonials">
+  <h2>Fictional {{ if $.home }}testimonials{{ else }}testimonial{{ end }}</h2>
+  <div aria-live="polite">
+    {{ range $stories }}
+      <div class="story">
+        <blockquote>“{{ .Params.sample_testimonial.quote }}”</blockquote>
+        <span>{{ .Params.sample_testimonial.name }}</span>
+        {{ if $.home }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </div>
+    {{ end }}
+  </div>
+  {{ if gt (len $stories) 1 }}
+    <div class="story-nav" hidden>
+      <button type="button" aria-label="Previous testimonial">←</button>
+      <span></span>
+      <button type="button" aria-label="Next testimonial">→</button>
+    </div>
+    {{ with resources.Get "stories.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+  {{ end }}
+</section>
+{{ end }}

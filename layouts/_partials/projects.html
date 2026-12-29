@@ -1,0 +1,20 @@
+<nav class="rooms" aria-label="Filter projects">
+  {{ with site.GetPage "/projects" }}
+    <a href="{{ .RelPermalink }}" {{ if eq $.page . }}aria-current="page"{{ end }}>All projects</a>
+  {{ end }}
+  {{ range (site.GetPage "/renovations").Pages.ByWeight }}
+    {{ if not .RegularPages }}{{ continue }}{{ end }}
+    <a href="{{ .RelPermalink }}" {{ if eq $.page . }}aria-current="page"{{ end }}>{{ .Title }}</a>
+  {{ end }}
+</nav>
+<div class="collection">
+  {{ range .items }}
+    <a href="{{ .RelPermalink }}" class="project">
+      {{ $cover := index .Params.gallery 0 }}
+      {{ $image := (.Resources.Get $cover.file).Fill "800x600 webp q82" }}
+      <img src="{{ $image.RelPermalink }}" alt="{{ $cover.alt }}" width="800" height="600" loading="lazy">
+      <strong>{{ .Title }}</strong>
+      <span>{{ if .Params.example }}Design study · Stock photos{{ else }}{{ len .Params.gallery }} photos{{ end }}</span>
+    </a>
+  {{ end }}
+</div>
